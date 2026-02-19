@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการห้อง | Admin - Maison Dorée</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="/restuarant%20booking/" class="nav-logo">
+                    <div class="nav-logo-icon">👑</div>
+                    <div class="nav-logo-text">
+                        Maison Dorée
+                        <small>Admin Panel</small>
+                    </div>
+                </a>
+                <small>Welcome, <span id="admin-name">Admin</span></small>
+            </div>
+            <ul class="admin-nav">
+                <li><a href="/restuarant%20booking/admin/"><span class="icon">📊</span> แดชบอร์ด</a></li>
+                <li><a href="/restuarant%20booking/admin/rooms.html" class="active"><span class="icon">🏰</span>
+                        จัดการห้อง</a></li>
+                <li><a href="/restuarant%20booking/admin/courses.html"><span class="icon">🍽️</span>
+                        จัดการคอร์สอาหาร</a></li>
+                <li><a href="/restuarant%20booking/admin/bookings.html"><span class="icon">📋</span> จัดการการจอง</a>
+                </li>
+                <li style="margin-top:2rem;"><a href="/restuarant%20booking/"><span class="icon">🌐</span>
+                        ดูเว็บไซต์</a></li>
+                <li><a href="#" onclick="adminLogout()"><span class="icon">🚪</span> ออกจากระบบ</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>🏰 จัดการห้องอาหาร</h1>
+                <button class="btn btn-gold" onclick="openRoomModal()">+ เพิ่มห้องใหม่</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ห้อง</th>
+                            <th>รายละเอียด</th>
+                            <th>ราคา</th>
+                            <th>ความจุ</th>
+                            <th>สถานะ</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rooms-table-body">
+                        <tr>
+                            <td colspan="6" style="text-align:center;padding:2rem;">
+                                <div class="spinner" style="margin:auto"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Room Modal -->
+    <div class="modal-overlay" id="room-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeRoomModal()">✕</button>
+            <h3 id="room-modal-title">✨ เพิ่มห้องใหม่</h3>
+            <div class="divider"><span>✦</span></div>
+
+            <form id="room-form" onsubmit="saveRoom(event)">
+                <input type="hidden" id="room-id">
+                <div class="form-group">
+                    <label class="form-label">ชื่อห้อง *</label>
+                    <input type="text" id="room-name" class="form-input" placeholder="เช่น Royal Gold Suite" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">รายละเอียด</label>
+                    <textarea id="room-desc" class="form-input" rows="3" placeholder="คำอธิบายห้อง..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">URL รูปภาพ</label>
+                    <input type="url" id="room-image" class="form-input" placeholder="https://...">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label">ราคา (บาท/ครั้ง) *</label>
+                        <input type="number" id="room-price" class="form-input" min="1" placeholder="10000" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ความจุ (คน) *</label>
+                        <input type="number" id="room-capacity" class="form-input" min="1" placeholder="10" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">สถานะ</label>
+                    <select id="room-status" class="form-input">
+                        <option value="available">✅ พร้อมให้บริการ</option>
+                        <option value="unavailable">🔒 ไม่พร้อมให้บริการ</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-gold btn-lg" style="width:100%">บันทึก</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (await checkAdminAuth()) {
+                loadAdminRooms();
+            }
+        });
+
+        document.getElementById('room-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeRoomModal();
+        });
+    </script>
+</body>
+
+</html>

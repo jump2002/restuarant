@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ห้องอาหาร | Maison Dorée</title>
+    <meta name="description" content="ค้นหาและจองห้องอาหารส่วนตัวสุดหรูที่ Maison Dorée">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <style>
+        .calendar-grid {
+            display: grid !important;
+            grid-template-columns: repeat(7, 1fr) !important;
+            gap: 4px;
+        }
+
+        .course-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .course-card {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .course-card.selected {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .course-card-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .course-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .course-card-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #f5f0e8;
+            margin-bottom: 2px;
+        }
+
+        .course-card-desc {
+            font-size: 0.7rem;
+            color: #a09882;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .course-card-price {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #d4af37;
+            white-space: nowrap;
+        }
+
+        .course-card .check-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.7rem;
+            transition: all 0.3s;
+        }
+
+        .course-card.selected .check-icon {
+            background: linear-gradient(135deg, #d4af37, #f4e4ba);
+            border-color: transparent;
+            color: #1a1a2e;
+        }
+
+        .price-summary {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #a09882;
+            margin-bottom: 0.3rem;
+        }
+
+        .price-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #d4af37;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 0.3rem;
+        }
+    </style>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/restuarant%20booking/" class="nav-logo">
+            <div class="nav-logo-icon">👑</div>
+            <div class="nav-logo-text">
+                Maison Dorée
+                <small>Fine Dining & Private Rooms</small>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/restuarant%20booking/">หน้าแรก</a></li>
+            <li><a href="/restuarant%20booking/rooms.html" class="active">ห้องอาหาร</a></li>
+            <li><a href="/restuarant%20booking/my-bookings.html">การจองของฉัน</a></li>
+        </ul>
+        <div class="nav-user"></div>
+        <button class="nav-hamburger" aria-label="เมนู">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>🏰 ห้องอาหารของเรา</h1>
+            <p>ค้นหาและจองห้องที่เหมาะกับโอกาสพิเศษของคุณ</p>
+        </div>
+    </div>
+
+    <!-- Search & Rooms -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <div class="form-group">
+                    <label class="form-label">🔍 ค้นหาห้อง</label>
+                    <input type="text" id="search-input" class="form-input" placeholder="ชื่อห้อง หรือ รายละเอียด...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">👥 จำนวนคน (ขั้นต่ำ)</label>
+                    <select id="capacity-filter" class="form-input">
+                        <option value="">ทั้งหมด</option>
+                        <option value="2">2+ คน</option>
+                        <option value="4">4+ คน</option>
+                        <option value="6">6+ คน</option>
+                        <option value="10">10+ คน</option>
+                        <option value="20">20+ คน</option>
+                    </select>
+                </div>
+                <button class="btn btn-gold" onclick="searchRooms()">ค้นหา</button>
+            </div>
+
+            <!-- Room Grid -->
+            <div class="room-grid" id="room-grid">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal with Calendar -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal" style="max-width:520px">
+            <button class="modal-close" onclick="closeBookingModal()">✕</button>
+            <h3>📅 จองห้อง <span id="modal-room-name"></span></h3>
+            <p class="modal-subtitle">ราคา: <strong id="modal-room-price" style="color:var(--gold-primary)"></strong> /
+                ครั้ง</p>
+
+            <div class="divider"><span>✦</span></div>
+
+            <form onsubmit="submitBooking(event)">
+                <input type="hidden" id="booking-room-id">
+                <input type="hidden" id="booking-date">
+                <input type="hidden" id="booking-time">
+
+                <!-- Calendar -->
+                <div class="calendar-container">
+                    <label class="form-label">เลือกวันที่</label>
+                    <div class="calendar-nav">
+                        <button type="button" onclick="calendarPrev()">‹</button>
+                        <h4 id="calendar-month-label"></h4>
+                        <button type="button" onclick="calendarNext()">›</button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                    <div class="calendar-legend">
+                        <span>
+                            <div class="legend-dot avail"></div> ว่าง
+                        </span>
+                        <span>
+                            <div class="legend-dot partial"></div> บางเวลาถูกจอง
+                        </span>
+                        <span>
+                            <div class="legend-dot full"></div> เต็มทั้งวัน
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Time Slots -->
+                <div class="time-slots-container">
+                    <label class="form-label time-slots-label">เลือกเวลา</label>
+                    <div id="time-slots-area">
+                        <div class="no-date-selected">📅 กรุณาเลือกวันที่ก่อน</div>
+                    </div>
+                </div>
+
+                <!-- Course Selection -->
+                <div class="form-group">
+                    <label class="form-label">🍽️ เลือกคอร์สอาหาร</label>
+                    <div id="course-cards-area">
+                        <div class="no-date-selected">กำลังโหลดคอร์สอาหาร...</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">จำนวนผู้เข้าร่วม</label>
+                    <input type="number" id="booking-guests" class="form-input" min="1" placeholder="จำนวนคน" required
+                        oninput="updatePriceSummary()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                    <textarea id="booking-notes" class="form-input" rows="3"
+                        placeholder="เช่น งานเลี้ยงวันเกิด, ต้องการเค้ก, ฯลฯ"></textarea>
+                </div>
+
+                <!-- Price Summary -->
+                <div class="price-summary" id="price-summary" style="display:none">
+                    <div class="price-row"><span>ค่าห้อง</span><span id="price-room">฿0</span></div>
+                    <div class="price-row" id="price-course-row" style="display:none"><span
+                            id="price-course-label">คอร์สอาหาร</span><span id="price-course">฿0</span></div>
+                    <div class="price-total"><span>รวมทั้งหมด</span><span id="price-total">฿0</span></div>
+                </div>
+
+                <button type="submit" id="booking-submit-btn" class="btn btn-gold btn-lg" style="width:100%" disabled>✨
+                    ยืนยันการจอง</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 <span class="footer-gold">Maison Dorée</span> — Fine Dining & Private Rooms. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/app.js?v=5"></script>
+    <script>
+        // ============================================
+        // Calendar Booking System
+        // ============================================
+        const ALL_TIME_SLOTS = ['11:00', '11:30', '12:00', '12:30', '13:00', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'];
+        const THAI_MONTHS = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+
+        let calYear, calMonth, calBookedData = {}, calSelectedDate = null, calSelectedTime = null;
+        let currentRoomId = null, currentRoomCapacity = 1;
+        let coursesData = [], selectedCourseId = null, currentRoomPrice = 0;
+
+        function openBookingModal(roomId, roomName, price, capacity) {
+            if (!currentUser) {
+                showToast('กรุณาเข้าสู่ระบบก่อนจองห้อง', 'error');
+                setTimeout(() => { window.location.href = '/restuarant%20booking/login.html'; }, 1000);
+                return;
+            }
+            currentRoomId = roomId;
+            currentRoomCapacity = capacity;
+            currentRoomPrice = Number(price);
+            calSelectedDate = null;
+            calSelectedTime = null;
+            selectedCourseId = null;
+
+            document.getElementById('modal-room-name').textContent = roomName;
+            document.getElementById('modal-room-price').textContent = '฿' + Number(price).toLocaleString();
+            document.getElementById('booking-room-id').value = roomId;
+            document.getElementById('booking-date').value = '';
+            document.getElementById('booking-time').value = '';
+            document.getElementById('booking-guests').max = capacity;
+            document.getElementById('booking-guests').placeholder = 'สูงสุด ' + capacity + ' คน';
+            document.getElementById('booking-guests').value = '';
+            document.getElementById('booking-notes').value = '';
+            document.getElementById('booking-submit-btn').disabled = true;
+            document.getElementById('time-slots-area').innerHTML = '<div class="no-date-selected">📅 กรุณาเลือกวันที่ก่อน</div>';
+            document.getElementById('price-summary').style.display = 'none';
+
+            const now = new Date();
+            calYear = now.getFullYear();
+            calMonth = now.getMonth() + 1;
+
+            document.getElementById('booking-modal').classList.add('active');
+            loadCalendar();
+            loadCourses(roomId);
+        }
+
+        async function loadCalendar() {
+            const res = await apiCall('/bookings/availability.php?room_id=' + currentRoomId + '&month=' + calMonth + '&year=' + calYear);
+            calBookedData = (res.success && res.booked) ? res.booked : {};
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            document.getElementById('calendar-month-label').textContent = THAI_MONTHS[calMonth] + ' ' + (calYear + 543);
+
+            const grid = document.getElementById('calendar-grid');
+            const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+            const firstDay = new Date(calYear, calMonth - 1, 1).getDay(); // 0=Sun
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+
+            let html = '';
+            const dayNames = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+            dayNames.forEach(d => { html += '<div class="calendar-header">' + d + '</div>'; });
+
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = calYear + '-' + String(calMonth).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+                const isPast = dateStr < todayStr;
+                const isToday = dateStr === todayStr;
+                const isSelected = dateStr === calSelectedDate;
+                const bookedTimes = calBookedData[dateStr] || [];
+                const bookedCount = bookedTimes.length;
+
+                let cls = 'calendar-day';
+                let dot = '';
+
+                if (isPast) {
+                    cls += ' disabled';
+                } else if (isSelected) {
+                    cls += ' selected';
+                } else if (bookedCount >= ALL_TIME_SLOTS.length) {
+                    cls += ' full';
+                    dot = '<div class="dot"></div>';
+                } else if (bookedCount > 0) {
+                    cls += ' partial';
+                    dot = '<div class="dot"></div>';
+                } else {
+                    cls += ' available';
+                }
+
+                if (isToday) cls += ' today';
+
+                if (isPast || bookedCount >= ALL_TIME_SLOTS.length) {
+                    html += '<div class="' + cls + '">' + day + dot + '</div>';
+                } else {
+                    html += '<div class="' + cls + '" onclick="selectDate(\'' + dateStr + '\')">' + day + dot + '</div>';
+                }
+            }
+            grid.innerHTML = html;
+        }
+
+        function selectDate(dateStr) {
+            calSelectedDate = dateStr;
+            calSelectedTime = null;
+            document.getElementById('booking-date').value = dateStr;
+            document.getElementById('booking-time').value = '';
+            document.getElementById('booking-submit-btn').disabled = true;
+            renderCalendar();
+            renderTimeSlots(dateStr);
+        }
+
+        function renderTimeSlots(dateStr) {
+            const area = document.getElementById('time-slots-area');
+            const bookedTimes = calBookedData[dateStr] || [];
+
+            let html = '<div class="time-slots-grid">';
+            ALL_TIME_SLOTS.forEach(time => {
+                // Normalize: bookedTimes may have "18:00:00" format
+                const isBooked = bookedTimes.some(bt => bt.substring(0, 5) === time);
+                if (isBooked) {
+                    html += '<div class="time-slot booked">' + time + ' น. ❌</div>';
+                } else {
+                    const sel = (calSelectedTime === time) ? ' selected' : '';
+                    html += '<div class="time-slot' + sel + '" onclick="selectTime(\'' + time + '\')">' + time + ' น.</div>';
+                }
+            });
+            html += '</div>';
+            area.innerHTML = html;
+        }
+
+        function selectTime(time) {
+            calSelectedTime = time;
+            document.getElementById('booking-time').value = time;
+            document.getElementById('booking-submit-btn').disabled = false;
+            renderTimeSlots(calSelectedDate);
+            updatePriceSummary();
+        }
+
+        // ============================================
+        // Course Selection
+        // ============================================
+        async function loadCourses(roomId) {
+            const area = document.getElementById('course-cards-area');
+            area.innerHTML = '<div class="no-date-selected">กำลังโหลด...</div>';
+            const res = await apiCall('/rooms/courses.php?room_id=' + roomId);
+            coursesData = (res.success && res.courses) ? res.courses : [];
+            renderCourses();
+        }
+
+        function renderCourses() {
+            const area = document.getElementById('course-cards-area');
+            if (coursesData.length === 0) {
+                area.innerHTML = '<div class="no-date-selected">ไม่มีคอร์สอาหารสำหรับห้องนี้</div>';
+                return;
+            }
+            let html = '<div class="course-cards">';
+            // Option: no course
+            html += '<div class="course-card' + (selectedCourseId === null ? ' selected' : '') + '" onclick="selectCourse(null)">';
+            html += '<div style="width:56px;height:56px;border-radius:8px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">🚫</div>';
+            html += '<div class="course-card-info"><div class="course-card-name">ไม่เลือกคอร์ส</div><div class="course-card-desc">จองเฉพาะห้อง ไม่รวมอาหาร</div></div>';
+            html += '<div class="course-card-price">฿0</div>';
+            html += '<div class="check-icon">' + (selectedCourseId === null ? '✓' : '') + '</div>';
+            html += '</div>';
+
+            coursesData.forEach(c => {
+                const isSelected = selectedCourseId == c.id;
+                const desc = c.description.replace(/\n/g, ' • ').substring(0, 60);
+                html += '<div class="course-card' + (isSelected ? ' selected' : '') + '" onclick="selectCourse(' + c.id + ')">';
+                html += '<img class="course-card-img" src="' + (c.image || 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=200') + '" onerror="this.src=\'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=200\'">';
+                html += '<div class="course-card-info"><div class="course-card-name">' + c.name + '</div><div class="course-card-desc">' + desc + '</div></div>';
+                html += '<div class="course-card-price">฿' + Number(c.price_per_person).toLocaleString() + '/คน</div>';
+                html += '<div class="check-icon">' + (isSelected ? '✓' : '') + '</div>';
+                html += '</div>';
+            });
+            html += '</div>';
+            area.innerHTML = html;
+        }
+
+        function selectCourse(id) {
+            selectedCourseId = id;
+            renderCourses();
+            updatePriceSummary();
+        }
+
+        function updatePriceSummary() {
+            const guests = parseInt(document.getElementById('booking-guests').value) || 0;
+            const summary = document.getElementById('price-summary');
+            const course = coursesData.find(c => c.id == selectedCourseId);
+
+            document.getElementById('price-room').textContent = '฿' + currentRoomPrice.toLocaleString();
+
+            let total = currentRoomPrice;
+            const courseRow = document.getElementById('price-course-row');
+            if (course && guests > 0) {
+                const courseCost = Number(course.price_per_person) * guests;
+                document.getElementById('price-course-label').textContent = course.name + ' × ' + guests + ' คน';
+                document.getElementById('price-course').textContent = '฿' + courseCost.toLocaleString();
+                courseRow.style.display = 'flex';
+                total += courseCost;
+            } else {
+                courseRow.style.display = 'none';
+            }
+
+            document.getElementById('price-total').textContent = '฿' + total.toLocaleString();
+            summary.style.display = (calSelectedTime || guests > 0) ? 'block' : 'none';
+        }
+
+        function calendarPrev() {
+            calMonth--;
+            if (calMonth < 1) { calMonth = 12; calYear--; }
+            calSelectedDate = null;
+            calSelectedTime = null;
+            document.getElementById('time-slots-area').innerHTML = '<div class="no-date-selected">📅 กรุณาเลือกวันที่ก่อน</div>';
+            document.getElementById('booking-submit-btn').disabled = true;
+            loadCalendar();
+        }
+
+        function calendarNext() {
+            calMonth++;
+            if (calMonth > 12) { calMonth = 1; calYear++; }
+            calSelectedDate = null;
+            calSelectedTime = null;
+            document.getElementById('time-slots-area').innerHTML = '<div class="no-date-selected">📅 กรุณาเลือกวันที่ก่อน</div>';
+            document.getElementById('booking-submit-btn').disabled = true;
+            loadCalendar();
+        }
+
+        // Override submitBooking for this page
+        async function submitBooking(e) {
+            e.preventDefault();
+            if (!calSelectedDate || !calSelectedTime) {
+                showToast('กรุณาเลือกวันที่และเวลา', 'error');
+                return;
+            }
+            const btn = document.getElementById('booking-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'กำลังจอง...';
+
+            const payload = {
+                room_id: document.getElementById('booking-room-id').value,
+                booking_date: calSelectedDate,
+                booking_time: calSelectedTime,
+                guests: document.getElementById('booking-guests').value,
+                notes: document.getElementById('booking-notes').value
+            };
+            if (selectedCourseId) payload.course_id = selectedCourseId;
+            const res = await apiCall('/bookings/create.php', 'POST', payload);
+
+            if (res.success) {
+                showToast(res.message);
+                closeBookingModal();
+                window.location.href = '/restuarant%20booking/my-bookings.html';
+            } else {
+                showToast(res.message, 'error');
+            }
+            btn.disabled = false;
+            btn.textContent = '✨ ยืนยันการจอง';
+        }
+
+        // ============================================
+        // Page Init
+        // ============================================
+        function searchRooms() {
+            const search = document.getElementById('search-input').value;
+            const capacity = document.getElementById('capacity-filter').value;
+            loadRooms(search, capacity);
+        }
+
+        document.getElementById('search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchRooms();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadRooms();
+        });
+
+        document.getElementById('booking-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeBookingModal();
+        });
+    </script>
+</body>
+
+</html>

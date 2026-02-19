@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | Maison Dorée</title>
+    <meta name="description" content="เข้าสู่ระบบหรือสมัครสมาชิก Maison Dorée เพื่อจองห้องอาหารสุดหรู">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+
+<body>
+
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <a href="/restuarant%20booking/" class="nav-logo">
+                        <div class="nav-logo-icon">👑</div>
+                        <div class="nav-logo-text">
+                            Maison Dorée
+                            <small>Fine Dining & Private Rooms</small>
+                        </div>
+                    </a>
+                    <h2>ยินดีต้อนรับ</h2>
+                    <p>เข้าสู่ระบบเพื่อจองห้องอาหารสุดหรู</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">เข้าสู่ระบบ</button>
+                    <button class="auth-tab" data-tab="register">สมัครสมาชิก</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" id="login-username" class="form-input" placeholder="ชื่อผู้ใช้" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">รหัสผ่าน</label>
+                        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-lg" style="width:100%">เข้าสู่ระบบ</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label">ชื่อ-นามสกุล</label>
+                        <input type="text" id="reg-name" class="form-input" placeholder="สมชาย มั่งมี" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" id="reg-username" class="form-input"
+                            placeholder="ตัวอักษรภาษาอังกฤษ ตัวเลข และ _" required minlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">เบอร์โทรศัพท์</label>
+                        <input type="tel" id="reg-phone" class="form-input" placeholder="08x-xxx-xxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">รหัสผ่าน</label>
+                        <input type="password" id="reg-password" class="form-input" placeholder="อย่างน้อย 6 ตัวอักษร"
+                            required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ยืนยันรหัสผ่าน</label>
+                        <input type="password" id="reg-confirm" class="form-input" placeholder="กรอกรหัสผ่านอีกครั้ง"
+                            required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-lg" style="width:100%">สมัครสมาชิก</button>
+                </form>
+
+                <div class="auth-footer">
+                    <a href="/restuarant%20booking/">← กลับหน้าหลัก</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js?v=3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initAuthPage();
+        });
+    </script>
+</body>
+
+</html>

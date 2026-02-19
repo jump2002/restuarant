@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Maison Dorée</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="/restuarant%20booking/" class="nav-logo">
+                    <div class="nav-logo-icon">👑</div>
+                    <div class="nav-logo-text">
+                        Maison Dorée
+                        <small>Admin Panel</small>
+                    </div>
+                </a>
+                <small>Welcome, <span id="admin-name">Admin</span></small>
+            </div>
+            <ul class="admin-nav">
+                <li><a href="/restuarant%20booking/admin/" class="active"><span class="icon">📊</span> แดชบอร์ด</a></li>
+                <li><a href="/restuarant%20booking/admin/rooms.html"><span class="icon">🏰</span> จัดการห้อง</a></li>
+                <li><a href="/restuarant%20booking/admin/courses.html"><span class="icon">🍽️</span>
+                        จัดการคอร์สอาหาร</a></li>
+                <li><a href="/restuarant%20booking/admin/bookings.html"><span class="icon">📋</span> จัดการการจอง</a>
+                </li>
+                <li style="margin-top:2rem;"><a href="/restuarant%20booking/"><span class="icon">🌐</span>
+                        ดูเว็บไซต์</a></li>
+                <li><a href="#" onclick="adminLogout()"><span class="icon">🚪</span> ออกจากระบบ</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>📊 แดชบอร์ด</h1>
+                <span style="color:var(--text-muted);font-size:0.85rem">ภาพรวมระบบจองห้องอาหาร</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon">🏰</div>
+                    <div class="value" id="stat-rooms">0</div>
+                    <div class="label">ห้องทั้งหมด</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">📋</div>
+                    <div class="value" id="stat-total">0</div>
+                    <div class="label">การจองทั้งหมด</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">⏳</div>
+                    <div class="value" id="stat-pending" style="color:var(--warning)">0</div>
+                    <div class="label">รอยืนยัน</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">✅</div>
+                    <div class="value" id="stat-confirmed" style="color:var(--success)">0</div>
+                    <div class="label">ยืนยันแล้ว</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🏆</div>
+                    <div class="value" id="stat-completed" style="color:var(--info)">0</div>
+                    <div class="label">เสร็จสิ้น</div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings -->
+            <h2 style="font-family:var(--font-heading);font-size:1.3rem;margin-bottom:1rem;">📋 การจองล่าสุด</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ลูกค้า</th>
+                            <th>ห้อง</th>
+                            <th>วันที่</th>
+                            <th>เวลา</th>
+                            <th>สถานะ</th>
+                            <th>ราคา</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-bookings">
+                        <tr>
+                            <td colspan="7" style="text-align:center;padding:2rem;">
+                                <div class="spinner" style="margin:auto"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (await checkAdminAuth()) {
+                loadDashboard();
+            }
+        });
+    </script>
+</body>
+
+</html>

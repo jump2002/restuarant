@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Dorée | ห้องอาหารหรูระดับพรีเมียม</title>
+    <meta name="description" content="จองห้องอาหารส่วนตัวสุดหรู สัมผัสประสบการณ์ dining ระดับ luxury ที่ Maison Dorée">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/restuarant%20booking/" class="nav-logo">
+            <div class="nav-logo-icon">👑</div>
+            <div class="nav-logo-text">
+                Maison Dorée
+                <small>Fine Dining & Private Rooms</small>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/restuarant%20booking/" class="active">หน้าแรก</a></li>
+            <li><a href="/restuarant%20booking/rooms.html">ห้องอาหาร</a></li>
+            <li><a href="/restuarant%20booking/my-bookings.html">การจองของฉัน</a></li>
+        </ul>
+        <div class="nav-user">
+            <!-- Dynamic auth buttons -->
+        </div>
+        <button class="nav-hamburger" aria-label="เมนู">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✦ Premium Private Dining Experience ✦</div>
+            <h1>
+                สัมผัสประสบการณ์<br>
+                <span class="gold-text">ห้องอาหารสุดหรู</span>
+            </h1>
+            <p>
+                ยกระดับทุกมื้ออาหารให้เป็นช่วงเวลาพิเศษ ด้วยห้องอาหารส่วนตัวระดับพรีเมียม
+                ที่ออกแบบมาเพื่อความเป็นส่วนตัวและความหรูหราอย่างแท้จริง
+            </p>
+            <div class="hero-buttons">
+                <a href="/restuarant%20booking/rooms.html" class="btn btn-gold btn-lg">✨ สำรวจห้องอาหาร</a>
+                <a href="/restuarant%20booking/login.html?tab=register" class="btn btn-outline btn-lg">สมัครสมาชิก</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">5+</div>
+                    <div class="hero-stat-label">ห้องส่วนตัว</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">200+</div>
+                    <div class="hero-stat-label">ลูกค้าพึงพอใจ</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">4.9★</div>
+                    <div class="hero-stat-label">คะแนนรีวิว</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">ทำไมต้อง <span>Maison Dorée</span></h2>
+            <p class="section-subtitle">ประสบการณ์ที่ไม่เหมือนใครในทุกรายละเอียด</p>
+            <div class="features-grid">
+                <div class="feature-card animate-in animate-delay-1">
+                    <div class="feature-icon">🏰</div>
+                    <h3>ห้องส่วนตัวสุดหรู</h3>
+                    <p>ห้องอาหารส่วนตัวที่ตกแต่งอย่างวิจิตร เพื่อความเป็นส่วนตัวสูงสุด</p>
+                </div>
+                <div class="feature-card animate-in animate-delay-2">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3>เชฟระดับมิชลิน</h3>
+                    <p>เมนูพิเศษจากเชฟชั้นนำ ใช้วัตถุดิบชั้นเลิศจากทั่วโลก</p>
+                </div>
+                <div class="feature-card animate-in animate-delay-3">
+                    <div class="feature-icon">🍷</div>
+                    <h3>ไวน์คัดสรร</h3>
+                    <p>คอลเลกชันไวน์กว่า 500 ชนิด จาก sommelier ผู้เชี่ยวชาญ</p>
+                </div>
+                <div class="feature-card animate-in animate-delay-4">
+                    <div class="feature-icon">🎵</div>
+                    <h3>บรรยากาศสุดพิเศษ</h3>
+                    <p>ดนตรีสดและการตกแต่งที่สร้างบรรยากาศสุดโรแมนติก</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Rooms -->
+    <section class="section" style="background: rgba(212,175,55,0.02);">
+        <div class="container">
+            <h2 class="section-title">ห้องอาหาร <span>ยอดนิยม</span></h2>
+            <p class="section-subtitle">เลือกห้องที่เหมาะกับทุกโอกาสพิเศษของคุณ</p>
+            <div class="room-grid" id="featured-rooms">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="/restuarant%20booking/rooms.html" class="btn btn-outline btn-lg">ดูห้องทั้งหมด →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container" style="text-align: center;">
+            <div class="divider"><span>✦</span></div>
+            <h2 class="section-title" style="margin-bottom: 1rem;">พร้อมสำหรับ<span>ค่ำคืนพิเศษ</span>?</h2>
+            <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto 2rem;">
+                จองห้องอาหารส่วนตัววันนี้ เพื่อประสบการณ์ fine dining ที่จะจดจำไปอีกนาน
+            </p>
+            <a href="/restuarant%20booking/rooms.html" class="btn btn-gold btn-lg">จองห้องเลย ✨</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 <span class="footer-gold">Maison Dorée</span> — Fine Dining & Private Rooms. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/app.js?v=3"></script>
+    <script>
+        // Load featured rooms on homepage
+        document.addEventListener('DOMContentLoaded', async () => {
+            const grid = document.getElementById('featured-rooms');
+            const res = await apiCall('/rooms/list.php');
+
+            if (res.success && res.rooms.length > 0) {
+                const featured = res.rooms.slice(0, 3);
+                grid.innerHTML = featured.map((room, i) => `
+                    <div class="card animate-in animate-delay-${i + 1}">
+                        <div class="card-image-wrapper">
+                            <img src="${room.image || 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800'}" 
+                                 alt="${room.name}" class="card-image"
+                                 onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800'">
+                            <span class="card-badge">✨ Popular</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${room.name}</h3>
+                            <p class="card-desc">${room.description || ''}</p>
+                            <div class="card-meta">
+                                <div class="card-price">฿${Number(room.price).toLocaleString()} <small>/ ครั้ง</small></div>
+                                <div class="card-capacity">👥 ${room.capacity} คน</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                grid.innerHTML = '<p style="text-align:center;color:var(--text-muted);grid-column:1/-1;">ยังไม่มีห้องอาหาร</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>

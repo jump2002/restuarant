@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการคอร์สอาหาร | Admin - Maison Dorée</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+    <style>
+        .course-room-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .course-room-tag {
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .room-checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .room-checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .room-checkbox-item:hover {
+            border-color: #d4af37;
+        }
+
+        .room-checkbox-item input[type="checkbox"] {
+            accent-color: #d4af37;
+        }
+
+        .room-checkbox-item.checked {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .course-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="/restuarant%20booking/" class="nav-logo">
+                    <div class="nav-logo-icon">👑</div>
+                    <div class="nav-logo-text">
+                        Maison Dorée
+                        <small>Admin Panel</small>
+                    </div>
+                </a>
+                <small>Welcome, <span id="admin-name">Admin</span></small>
+            </div>
+            <ul class="admin-nav">
+                <li><a href="/restuarant%20booking/admin/"><span class="icon">📊</span> แดชบอร์ด</a></li>
+                <li><a href="/restuarant%20booking/admin/rooms.html"><span class="icon">🏰</span> จัดการห้อง</a></li>
+                <li><a href="/restuarant%20booking/admin/courses.html" class="active"><span class="icon">🍽️</span>
+                        จัดการคอร์สอาหาร</a></li>
+                <li><a href="/restuarant%20booking/admin/bookings.html"><span class="icon">📋</span> จัดการการจอง</a>
+                </li>
+                <li style="margin-top:2rem;"><a href="/restuarant%20booking/"><span class="icon">🌐</span>
+                        ดูเว็บไซต์</a></li>
+                <li><a href="#" onclick="adminLogout()"><span class="icon">🚪</span> ออกจากระบบ</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>🍽️ จัดการคอร์สอาหาร</h1>
+                <button class="btn btn-gold" onclick="openCourseModal()">+ เพิ่มคอร์สใหม่</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>คอร์ส</th>
+                            <th>รายละเอียด</th>
+                            <th>ราคา/คน</th>
+                            <th>ขั้นต่ำ</th>
+                            <th>ห้องที่ใช้ได้</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courses-table-body">
+                        <tr>
+                            <td colspan="6" style="text-align:center;padding:2rem;">
+                                <div class="spinner" style="margin:auto"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Course Modal -->
+    <div class="modal-overlay" id="course-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeCourseModal()">✕</button>
+            <h3 id="course-modal-title">✨ เพิ่มคอร์สใหม่</h3>
+            <div class="divider"><span>✦</span></div>
+
+            <form id="course-form" onsubmit="saveCourse(event)">
+                <input type="hidden" id="course-id">
+                <div class="form-group">
+                    <label class="form-label">ชื่อคอร์ส *</label>
+                    <input type="text" id="course-name" class="form-input" placeholder="เช่น 🍽️ Classic Set" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">รายละเอียด / เมนูอาหาร</label>
+                    <textarea id="course-desc" class="form-input" rows="5"
+                        placeholder="ใส่เมนูอาหารแต่ละคอร์ส...&#10;• สลัดผัก&#10;• ซุปครีมเห็ด&#10;• สเต็กเนื้อ&#10;• ของหวาน"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">URL รูปภาพ</label>
+                    <input type="url" id="course-image" class="form-input" placeholder="https://...">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label">ราคาต่อคน (บาท) *</label>
+                        <input type="number" id="course-price" class="form-input" min="1" placeholder="1500" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">จำนวนคนขั้นต่ำ</label>
+                        <input type="number" id="course-min-guests" class="form-input" min="1" value="1"
+                            placeholder="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ห้องที่ใช้คอร์สนี้ได้</label>
+                    <div class="room-checkbox-grid" id="room-checkboxes">
+                        <div style="color:var(--text-muted);font-size:0.85rem;grid-column:span 2">กำลังโหลด...</div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-gold btn-lg" style="width:100%">บันทึก</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="delete-modal" style="display:none">
+        <div class="modal" style="max-width:420px;text-align:center">
+            <div style="font-size:3rem;margin-bottom:1rem">⚠️</div>
+            <h3 style="margin-bottom:0.5rem">ยืนยันการลบคอร์สอาหาร</h3>
+            <p id="delete-modal-msg" style="color:var(--text-muted);margin-bottom:1.5rem"></p>
+            <div style="display:flex;gap:1rem;justify-content:center">
+                <button class="btn btn-outline" onclick="closeDeleteModal()" style="min-width:120px">ยกเลิก</button>
+                <button class="btn btn-danger" id="delete-confirm-btn" style="min-width:120px">🗑️ ยืนยันลบ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        let allRooms = [];
+
+        async function loadAdminCourses() {
+            const tbody = document.getElementById('courses-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;"><div class="spinner" style="margin:auto"></div></td></tr>';
+
+            const res = await apiCall('/courses/list.php');
+            if (res.success) {
+                allRooms = res.rooms || [];
+
+                if (res.courses.length > 0) {
+                    tbody.innerHTML = res.courses.map(c => {
+                        const desc = (c.description || '').replace(/\n/g, ' • ').substring(0, 50);
+                        const roomTags = c.room_names
+                            ? c.room_names.split(', ').map(n => `<span class="course-room-tag">${n}</span>`).join('')
+                            : '<span style="color:var(--text-muted);font-size:0.8rem">ไม่ได้กำหนด</span>';
+
+                        return `
+                            <tr>
+                                <td>
+                                    <div class="room-info">
+                                        <img src="${c.image || 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=200'}" 
+                                             alt="${c.name}" class="course-thumb"
+                                             onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=200'">
+                                        <span>${c.name}</span>
+                                    </div>
+                                </td>
+                                <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${desc || '-'}</td>
+                                <td>฿${Number(c.price_per_person).toLocaleString()}</td>
+                                <td>${c.min_guests} คน</td>
+                                <td><div class="course-room-tags">${roomTags}</div></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn btn-outline btn-sm" onclick='editCourse(${JSON.stringify(c)})'>✏️ แก้ไข</button>
+                                        <button class="btn btn-danger btn-sm" onclick="deleteCourse(${c.id}, '${c.name.replace(/'/g, "\\'")}')">🗑️ ลบ</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">ยังไม่มีคอร์สอาหาร</td></tr>';
+                }
+            }
+        }
+
+        function renderRoomCheckboxes(selectedIds = []) {
+            const container = document.getElementById('room-checkboxes');
+            if (allRooms.length === 0) {
+                container.innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;grid-column:span 2">ไม่พบห้อง</div>';
+                return;
+            }
+            container.innerHTML = allRooms.map(r => {
+                const checked = selectedIds.includes(String(r.id)) ? 'checked' : '';
+                const cls = checked ? ' checked' : '';
+                return `
+                    <label class="room-checkbox-item${cls}" onclick="this.classList.toggle('checked')">
+                        <input type="checkbox" name="room_ids" value="${r.id}" ${checked}>
+                        ${r.name} <small style="color:var(--text-muted)">(${r.capacity}คน)</small>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function openCourseModal(isEdit = false) {
+            document.getElementById('course-modal-title').textContent = isEdit ? '✏️ แก้ไขคอร์สอาหาร' : '✨ เพิ่มคอร์สใหม่';
+            if (!isEdit) {
+                document.getElementById('course-form').reset();
+                document.getElementById('course-id').value = '';
+                renderRoomCheckboxes([]);
+            }
+            document.getElementById('course-modal').classList.add('active');
+        }
+
+        function closeCourseModal() {
+            document.getElementById('course-modal').classList.remove('active');
+        }
+
+        function editCourse(course) {
+            document.getElementById('course-id').value = course.id;
+            document.getElementById('course-name').value = course.name;
+            document.getElementById('course-desc').value = course.description || '';
+            document.getElementById('course-image').value = course.image || '';
+            document.getElementById('course-price').value = course.price_per_person;
+            document.getElementById('course-min-guests').value = course.min_guests;
+            renderRoomCheckboxes(course.room_ids || []);
+            openCourseModal(true);
+        }
+
+        async function saveCourse(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'กำลังบันทึก...';
+
+            const checkedBoxes = document.querySelectorAll('#room-checkboxes input[name="room_ids"]:checked');
+            const room_ids = Array.from(checkedBoxes).map(cb => cb.value);
+
+            const data = {
+                id: document.getElementById('course-id').value || null,
+                name: document.getElementById('course-name').value,
+                description: document.getElementById('course-desc').value,
+                image: document.getElementById('course-image').value,
+                price_per_person: document.getElementById('course-price').value,
+                min_guests: document.getElementById('course-min-guests').value,
+                room_ids: room_ids
+            };
+
+            const res = await apiCall('/courses/save.php', 'POST', data);
+            if (res.success) {
+                showToast(res.message);
+                closeCourseModal();
+                loadAdminCourses();
+            } else {
+                showToast(res.message, 'error');
+            }
+            btn.disabled = false;
+            btn.textContent = 'บันทึก';
+        }
+
+        let deleteTargetId = null;
+
+        function deleteCourse(id, name) {
+            deleteTargetId = id;
+            document.getElementById('delete-modal-msg').textContent = `ต้องการลบคอร์ส "${name}" หรือไม่? การลบจะไม่สามารถเรียกคืนได้`;
+            document.getElementById('delete-modal').style.display = 'flex';
+            document.getElementById('delete-confirm-btn').onclick = confirmDeleteCourse;
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').style.display = 'none';
+            deleteTargetId = null;
+        }
+
+        async function confirmDeleteCourse() {
+            if (!deleteTargetId) return;
+            const btn = document.getElementById('delete-confirm-btn');
+            btn.disabled = true;
+            btn.textContent = 'กำลังลบ...';
+
+            const res = await apiCall('/courses/delete.php', 'POST', { id: deleteTargetId });
+            if (res.success) {
+                showToast(res.message);
+                loadAdminCourses();
+            } else {
+                showToast(res.message, 'error');
+            }
+            btn.disabled = false;
+            btn.textContent = '🗑️ ยืนยันลบ';
+            closeDeleteModal();
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (await checkAdminAuth()) {
+                loadAdminCourses();
+            }
+        });
+
+        document.getElementById('course-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeCourseModal();
+        });
+        document.getElementById('delete-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeDeleteModal();
+        });
+    </script>
+</body>
+
+</html>
